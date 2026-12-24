@@ -145,7 +145,7 @@ function DetailInner() {
       onSignOut={() => signOut()}
     >
       <div className="max-w-2xl space-y-6">
-          <Link to="/account" className="text-sm text-brand-green underline">
+          <Link to="/account" className="inline-flex min-h-[44px] items-center text-sm text-brand-green underline">
             ← Back to account
           </Link>
           <h1 className="text-2xl font-bold text-brand-green">Booking detail</h1>

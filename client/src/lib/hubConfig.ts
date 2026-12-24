@@ -5,9 +5,9 @@ import type { UserRole } from './auth'
  * No DNS or subdomain changes are active yet — these are display/config constants only.
  */
 export const KHAYRCAPE_HUB_HOSTS = {
-  public: 'khayrcape.com',
-  portal: 'portal.khayrcape.com',
-  admin: 'admin.khayrcape.com',
+  public: 'khayrcapeexperiences.com',
+  portal: 'portal.khayrcapeexperiences.com',
+  admin: 'admin.khayrcapeexperiences.com',
 } as const
 
 /** Placeholder phone app names (not yet finalized by founder — keep swappable). */

@@ -85,8 +85,8 @@ assert.equal(hubForRole('admin', '/'), '/admin/pricing')
 assert.equal(hubForRole('admin', '/admin/pricing'), '/admin/pricing')
 
 // 4. Swappable constants
-assert.equal(KHAYRCAPE_HUB_HOSTS.portal, 'portal.khayrcape.com')
-assert.equal(KHAYRCAPE_HUB_HOSTS.admin, 'admin.khayrcape.com')
+assert.equal(KHAYRCAPE_HUB_HOSTS.portal, 'portal.khayrcapeexperiences.com')
+assert.equal(KHAYRCAPE_HUB_HOSTS.admin, 'admin.khayrcapeexperiences.com')
 assert.equal(KHAYRCAPE_APP_NAMES.client, 'KhayrCape Clients')
 
 // 5. KC admin opens on Today home
