@@ -17,7 +17,7 @@ export const KHAYRCAPE_APP_NAMES = {
   admin: 'KhayrCape Admin',
 } as const
 
-export const KHAYRCAPE_BRAND_MARK_SRC = '/logo-vector-no-background.png'
+export const KHAYRCAPE_BRAND_MARK_SRC = '/kc-mark-green.svg'
 
 /**
  * Shared role router for the unified KhayrCape login.
