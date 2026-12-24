@@ -93,3 +93,49 @@
     display: none !important;
   }
 }
+
+/* Approved GoOps-style branded hub loaders (kc-client-driver & kc-admin) */
+@keyframes kc-loader-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes kc-loader-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.kc-loader-stage {
+  --track: #46533D;
+  --arc-a: #46533D;
+  --arc-b: #8A6A38;
+  --dot: #B08D57;
+  --bar: #E2DED4;
+  --bar-fill: #46533D;
+}
+.kc-loader-stage[data-hub-loader="admin"] {
+  --track: #B08D57;
+  --arc-a: #B08D57;
+  --arc-b: #46533D;
+  --dot: #46533D;
+  --bar-fill: #8A6A38;
+}
+.kc-loader-orbit {
+  animation: kc-loader-orbit 1.2s linear infinite;
+}
+.kc-loader-mark {
+  animation: kc-loader-breathe 1.2s ease-in-out infinite;
+}
+.kc-loader-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-loader-orbit,
+  .kc-loader-mark {
+    animation: none !important;
+  }
+  .kc-loader-orbit {
+    display: none !important;
+  }
+  .kc-loader-progress {
+    display: block !important;
+  }
+}
