@@ -1,3 +1,4 @@
+import { sanitizeDriverBooking, sanitizeDriverBookings } from './_lib/driverSanitize.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createClient } from '@supabase/supabase-js'
 import { cancelBooking } from '../booking-app/lib/booking-lifecycle'
@@ -131,7 +132,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (useMockStore()) {
         return res.status(200).json({
           driver,
-          bookings: mockDb.listBookings(driverId, from, to),
+          bookings: sanitizeDriverBookings(mockDb.listBookings(driverId, from, to) as unknown as Record<string, unknown>[]),
           unavailable: mockDb
             .listUnavailable()
             .filter((u) => u.driver_id === driverId),
@@ -146,7 +147,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           id, booking_date, start_time, status, trip_status, payment_status,
           client_name, client_email, client_phone, notes, driver_id,
           guest_count, adult_count, child_count, passenger_count,
-          grand_total_cents, final_price_cents, driver_earnings_cents,
           pickup_address, special_requests, booking_reference,
           tour:tours(id, name, slug),
           vehicle:vehicles(id, name, slug)
@@ -170,7 +170,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       return res.status(200).json({
         driver,
-        bookings: data ?? [],
+        bookings: sanitizeDriverBookings((data ?? []) as unknown as Record<string, unknown>[]),
         unavailable: unavailable ?? [],
       })
     }
@@ -298,7 +298,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           return res.status(result.status).json({ error: result.error })
         }
         const { data } = await sb.from('bookings').select('*').eq('id', booking_id).single()
-        return res.status(200).json({ success: true, booking: data, cancel: result })
+        return res.status(200).json({ success: true, booking: data ? sanitizeDriverBooking(data as Record<string, unknown>) : null, cancel: result })
       }
 
       const { data: before } = await sb
@@ -306,7 +306,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .select(
           `
           id, status, booking_date, start_time, client_name, client_email, client_phone,
-          notes, booking_reference, grand_total_cents, final_price_cents,
+          notes, booking_reference,
           tour:tours(name), vehicle:vehicles(name), driver:drivers(name, full_name)
         `
         )
@@ -334,7 +334,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .select(
           `
           id, status, booking_date, start_time, client_name, client_email, client_phone,
-          notes, booking_reference, grand_total_cents, final_price_cents,
+          notes, booking_reference,
           tour:tours(name), vehicle:vehicles(name), driver:drivers(name, full_name)
         `
         )
@@ -357,7 +357,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         )
       }
 
-      return res.status(200).json({ success: true, booking: data })
+      return res.status(200).json({ success: true, booking: data ? sanitizeDriverBooking(data as Record<string, unknown>) : null })
     }
 
     if (req.method === 'POST') {
