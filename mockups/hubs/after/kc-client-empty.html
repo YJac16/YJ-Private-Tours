@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My bookings – mockup</title>
+<link rel="stylesheet" href="../assets/hub.css">
+<script src="../assets/hub.js"></script>
+</head>
+<body class="brand-kc ">
+<div class="app">
+<div class="mock"><span>MOCKUP · after · KhayrCape client portal</span><span class="ex">Example data</span></div>
+<aside class="side" aria-label="Client portal navigation">
+  <div class="sb"><span class="mark img-mark-green" aria-hidden="true"></span><div class="brandname">KhayrCape<small style="display:block">Client portal</small></div></div>
+  <nav aria-label="Client portal"><a href="kc-client-home.html"><i data-ico="home"></i><span>Home</span></a><a href="kc-client-bookings.html" aria-current="page"><i data-ico="car"></i><span>My bookings</span></a><a href="kc-client-profile.html"><i data-ico="user"></i><span>Profile</span></a><a href="#"><i data-ico="shield"></i><span>Informed consent</span></a></nav>
+  <div class="su"><span class="avatar" aria-hidden="true">EC</span><div><b>Example Client</b>Example account</div><a class="iconbtn" href="#" aria-label="Sign out" style="border:0"><i data-ico="out"></i></a></div>
+</aside>
+<div class="desk-top"><span class="host"><i data-ico="shield"></i> <span data-host="khayrcapePortal"></span></span><div class="spacer"></div>
+  <a class="iconbtn" href="#" aria-label="Notifications"><i data-ico="bell"></i><span class="dot"></span></a><span class="who">Example Client</span></div>
+<header class="top">
+  <a class="iconbtn" href="#" aria-label="Back" style="display:none"><i data-ico="back"></i></a>
+  <span class="mark img-mark-green" aria-hidden="true"></span><div class="brandname">KhayrCape<small style="display:block">Client portal</small></div>
+  <div class="spacer"></div>
+  <a class="iconbtn" href="#" aria-label="Notifications"><i data-ico="bell"></i><span class="dot"></span></a>
+  <a class="avatar" href="#" aria-label="Profile: Example Client">EC</a>
+</header>
+<main id="main">
+<div class="skel" aria-hidden="true" aria-busy="true"></div>
+<div class="real page">
+
+<div class="hello"><h1>My bookings</h1><p>Upcoming, past and cancelled trips.</p></div>
+<div class="chips" role="group" aria-label="Filter bookings"><button class="chip" aria-pressed="true">Upcoming</button><button class="chip" aria-pressed="false">Past</button></div>
+<div class="card empty"><span class="ei"><i data-ico="car"></i></span><h2>No bookings yet</h2><p>Your tours will appear here after you book.</p><a class="btn btn-primary" href="#"><i data-ico="plus"></i> Book a tour</a></div>
+
+</div>
+</main>
+<nav class="tabbar" aria-label="Client portal tabs"><a class="tab" href="kc-client-home.html"><span class="ind"></span><i data-ico="home"></i><span>Home</span></a><a class="tab" href="kc-client-bookings.html" aria-current="page"><span class="ind"></span><i data-ico="car"></i><span>Bookings</span></a><a class="tab" href="kc-client-profile.html"><span class="ind"></span><i data-ico="user"></i><span>Profile</span></a><button class="tab" type="button" data-open-sheet aria-expanded="false" aria-controls="more-sheet"><span class="ind"></span><i data-ico="more"></i><span>More</span></button></nav>
+</div>
+<div class="scrim" data-close-sheet></div>
+<div class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-labelledby="more-title" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh"><h2 id="more-title">More</h2><button class="iconbtn" type="button" data-close-sheet aria-label="Close menu"><i data-ico="x"></i></button></div>
+  <a class="mi" href="#"><i data-ico="shield"></i><span>Informed consent</span></a><hr><button class="mi" type="button"><i data-ico="out"></i><span>Sign out</span></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-msg="Saved"><i data-ico="check"></i><span class="tm"></span></div>
+</body>
+</html>
