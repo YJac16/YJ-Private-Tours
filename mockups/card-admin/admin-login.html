@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin sign in · KhayrCape Experiences (mockup)</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.panel{width:100%;max-width:400px;background:var(--cream-light);border-radius:20px;padding:32px 24px;box-shadow:0 10px 30px rgba(58,69,51,.2)}
+.panel img{display:block;margin:0 auto 12px;width:88px;height:auto}
+h1{margin:0 0 24px;text-align:center;font-size:1.5rem;color:var(--green-dark)}
+label{display:block;font-weight:600;margin:0 0 6px;color:var(--green-dark)}
+.field{margin-bottom:18px}
+input{width:100%;min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid #7C8775;border-radius:10px}
+.pw{position:relative}
+.pw input{padding-right:56px}
+.eye{position:absolute;top:2px;right:2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--green-dark);cursor:pointer}
+.eye:hover{background:var(--cream-dark)}
+.eye svg{width:22px;height:22px}
+.eye .off{display:none}
+.eye[aria-pressed="true"] .on{display:none}
+.eye[aria-pressed="true"] .off{display:block}
+.btn{width:100%}
+</style>
+</head>
+<body>
+<main class="panel">
+  <img src="assets/mark-green.png" alt="KhayrCape Experiences" width="88" height="88">
+  <h1>Admin sign in</h1>
+  <form action="#" onsubmit="return false">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false" aria-controls="password">
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.6 18.6 0 0 1 5.1-5.9M9.9 5.2A10.7 10.7 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>
+        </button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+  </form>
+</main>
+<script>
+var b=document.getElementById('eye'),p=document.getElementById('password');
+b.addEventListener('click',function(){var s=p.type==='password';p.type=s?'text':'password';b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',s?'Hide password':'Show password')});
+</script>
+</body>
+</html>

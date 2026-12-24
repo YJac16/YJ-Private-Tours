@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Loader (animated) (mockup)</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px;text-align:center}
+.mark{width:160px;height:160px;display:block;margin:0 auto 16px}
+.mark polygon{stroke:var(--gold);stroke-width:14;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+.mark .fillg polygon{fill:var(--green);stroke:none}
+.state{margin:0;color:#4B5844;font-size:1rem}
+.btn{min-width:140px}
+.outlineg polygon{fill:none;opacity:0;animation:o 1.2s ease-in-out infinite}
+.fillg polygon{opacity:0;animation:f 1.2s ease-in-out infinite}
+@keyframes o{0%{opacity:0;transform:scale(.92)}40%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+@keyframes f{0%,40%{opacity:0}70%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.restart .outlineg polygon,.restart .fillg polygon{animation:none}
+@media (prefers-reduced-motion:reduce){.outlineg polygon,.fillg polygon{animation:none}.fillg polygon{opacity:1}.outlineg polygon{opacity:0}}
+@media (prefers-reduced-motion:reduce){#state::after{content:" (reduced motion: static logo)"}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="330 20 880 980" role="img" aria-label="Loading">
+    <g class="fillg"><polygon class="fill" points="768,42 1176,285 1176,685 993,685 993,415 768,280 545,410 545,850 360,745 360,285"/><polygon class="fill" points="677,727 1175,727 768,978 677,930"/></g>
+    <g class="outlineg"><polygon class="outline" points="768,42 1176,285 1176,685 993,685 993,415 768,280 545,410 545,850 360,745 360,285"/><polygon class="outline" points="677,727 1175,727 768,978 677,930"/></g>
+  </svg>
+  <p class="state" id="state">Loading…</p>
+</main>
+<div style="display:flex"><button type="button" class="btn btn-primary" id="replay">Replay</button></div>
+<script>
+var r=document.getElementById("replay"),m=document.querySelector(".mark");
+r.addEventListener("click",function(){m.classList.add("restart");void m.getBoundingClientRect();m.classList.remove("restart")});
+</script>
+</body>
+</html>

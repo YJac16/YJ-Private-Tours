@@ -1,0 +1,20 @@
+/* KhayrCape mockups: brand tokens. Inter is not self-hosted in the repo, so system fallbacks are used. */
+:root{
+  --green:#46533D; --green-dark:#3A4533; --green-light:#5C6B59;
+  --gold:#B08D57; --gold-light:#C9A86C;
+  --cream:#EDEAE2; --cream-light:#F5F3EF; --cream-dark:#E2DED4;
+  --ink:#2B3326;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.5;color:var(--ink);background:var(--cream);overflow-wrap:anywhere}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible,.footer :focus-visible,.logo-panel :focus-visible{outline-color:var(--gold-light)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.75rem 1rem;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--green-dark);font:600 1rem/1.2 var(--font);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--cream-dark)}
+.btn-primary{background:var(--green);color:var(--cream-light)}
+.btn-primary:hover{background:var(--green-dark)}
+.btn svg{width:20px;height:20px;flex:none}
