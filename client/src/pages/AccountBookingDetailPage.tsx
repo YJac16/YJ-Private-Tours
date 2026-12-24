@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { HubShell, type HubNavItem } from '../components/hub/HubShell'
+import { KHAYRCAPE_HUB_HOSTS } from '../lib/hubConfig'
 import { RequireAuth } from '../components/RequireAuth'
 import { useAuth } from '../lib/auth'
 import {
@@ -16,7 +16,8 @@ import { formatZar } from '../lib/pricing'
 
 function DetailInner() {
   const { bookingId = '' } = useParams()
-  const { accessToken } = useAuth()
+  const { accessToken, profile, user, signOut } = useAuth()
+  const navigate = useNavigate()
   const [booking, setBooking] = useState<AccountBooking | null>(null)
   const [history, setHistory] = useState<BookingHistoryRow[]>([])
   const [loading, setLoading] = useState(true)
@@ -115,11 +116,35 @@ function DetailInner() {
   const canRetryPayment = booking?.status === 'pending'
   const canViewReceipt = booking?.status === 'paid'
 
+  const homeIcon = <span>⌂</span>
+  const carIcon = <span>🚗</span>
+  const userIcon = <span>👤</span>
+  const tabs: HubNavItem[] = [
+    { id: 'home', label: 'Home', icon: homeIcon, onClick: () => navigate('/account') },
+    { id: 'bookings', label: 'Bookings', icon: carIcon, onClick: () => navigate('/account?tab=bookings') },
+    { id: 'profile', label: 'Profile', icon: userIcon, onClick: () => navigate('/account?tab=profile') },
+  ]
+  const sidebarItems: HubNavItem[] = [
+    { id: 'home', label: 'Home', icon: homeIcon, to: '/account', group: 'Client portal' },
+    { id: 'bookings', label: 'My bookings', icon: carIcon, to: '/account?tab=bookings', group: 'Client portal' },
+    { id: 'profile', label: 'Profile', icon: userIcon, to: '/account?tab=profile', group: 'Client portal' },
+  ]
+
   return (
-    <>
-      <Navbar />
-      <main className="min-h-[70vh] bg-brand-cream-light px-4 py-8 sm:py-12 pb-20">
-        <div className="max-w-2xl mx-auto space-y-6">
+    <HubShell
+      hubLabel="Client portal"
+      hostLabel={KHAYRCAPE_HUB_HOSTS.portal}
+      userName={profile?.full_name || user?.email || 'Client'}
+      userSubtitle={user?.email || 'Client account'}
+      tabs={tabs}
+      activeTabId="bookings"
+      onSelectTab={(id) => navigate(id === 'home' ? '/account' : `/account?tab=${id}`)}
+      sidebarItems={sidebarItems}
+      backTo="/account?tab=bookings"
+      backLabel="My bookings"
+      onSignOut={() => signOut()}
+    >
+      <div className="max-w-2xl space-y-6">
           <Link to="/account" className="text-sm text-brand-green underline">
             ← Back to account
           </Link>
@@ -294,10 +319,8 @@ function DetailInner() {
               </section>
             </>
           )}
-        </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </HubShell>
   )
 }
 
