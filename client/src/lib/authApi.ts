@@ -102,9 +102,6 @@ export type DriverScheduleBooking = {
   adult_count?: number
   child_count?: number
   passenger_count?: number
-  grand_total_cents?: number
-  final_price_cents?: number
-  driver_earnings_cents?: number | null
   pickup_address?: string | null
   special_requests?: string | null
   booking_reference?: string | null
