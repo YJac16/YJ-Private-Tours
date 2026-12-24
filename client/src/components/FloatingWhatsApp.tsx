@@ -18,6 +18,9 @@ const HIDE_ON = [
   '/forgot-password',
   '/reset-password',
   '/auth/callback',
+  '/account',
+  '/driver',
+  '/admin',
 ]
 
 export default function FloatingWhatsApp() {

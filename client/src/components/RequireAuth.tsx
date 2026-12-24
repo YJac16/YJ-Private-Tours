@@ -1,11 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth, type UserRole } from '../lib/auth'
-
-function hubForRole(role: UserRole) {
-  if (role === 'admin') return '/admin/pricing'
-  if (role === 'driver') return '/driver'
-  return '/account'
-}
+import { hubForRole } from '../lib/hubConfig'
 
 export function RequireAuth({
   roles,
