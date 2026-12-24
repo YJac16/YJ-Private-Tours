@@ -1,0 +1,38 @@
+/* Hub loaders in the style of the GoOps loader (FleetInvoice release/goops-v2, components/brand/goops-loader.tsx):
+   centred mark that breathes (scale 1 -> 1.03), soft track, short brand arc and a leading dot orbiting at constant speed.
+   1.2 s seamless loop, transform only. Hand-written. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+/* Fouza patient: aqua track and arc, teal dot */
+.fouza{--bg:#FBFDFD;--text:#54585A;--ink:#2F3436;--muted:#5B6063;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --track:#58C9D5;--arc-a:#58C9D5;--arc-b:#309AA6;--dot:#1B6670;--bar:#D6E4E5;--bar-fill:#1B6670}
+/* Fouza admin: deeper teal, to tell the staff app apart from the patient portal */
+.fouza.admin{--track:#309AA6;--arc-a:#309AA6;--arc-b:#1B6670;--dot:#58C9D5}
+.kc{--bg:#F5F3EF;--text:#3A4533;--ink:#2B3326;--muted:#4E5947;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --track:#46533D;--arc-a:#46533D;--arc-b:#8A6A38;--dot:#B08D57;--bar:#E2DED4;--bar-fill:#46533D}
+/* KhayrCape admin: gold-led arc */
+.kc.admin{--track:#B08D57;--arc-a:#B08D57;--arc-b:#46533D;--dot:#46533D;--bar-fill:#8A6A38}
+.mock{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#222;padding:8px 12px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.mock .ex{background:#F6D58A;color:#3a2a00;border-radius:99px;padding:3px 8px;text-transform:none;letter-spacing:0}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+.loader{position:relative;width:168px;height:168px;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;width:100%;height:100%;animation:orbit 1.2s linear infinite}
+.mark{display:block;animation:breathe 1.2s ease-in-out infinite}
+.mark.fouza-mark{height:104px;width:auto}
+.mark.kc-mark{width:104px;height:auto}
+@keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.hub{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.status{margin:-18px 0 0;font-size:15px;color:var(--text)}
+/* reduced motion: static mark + simple progress bar, nothing moves */
+.progress{display:none;width:140px;height:4px;border-radius:2px;background:var(--bar);overflow:hidden}
+.progress i{display:block;width:60%;height:100%;background:var(--bar-fill);border-radius:2px}
+@media (prefers-reduced-motion: reduce){
+  .orbit,.mark{animation:none!important}
+  .orbit{display:none}
+  .progress{display:block}
+}
+body.force-reduced .orbit,body.force-reduced .mark{animation:none!important}
+body.force-reduced .orbit{display:none}
+body.force-reduced .progress{display:block}
