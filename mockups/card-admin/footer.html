@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Footer with Admin login (mockup)</title>
+<title>Footer with Admin login</title>
 <link rel="stylesheet" href="assets/base.css">
 <style>
 body{min-height:100vh;display:flex;flex-direction:column;background:var(--cream-light)}
-.spacer{flex:1;padding:24px 16px;color:#4B5844}
+.spacer{flex:1}
 .footer{background:var(--green);color:var(--cream);padding:48px 16px 8px;text-align:center}
 .inner{max-width:56rem;margin:0 auto;display:grid;gap:16px}
 .inner p{margin:0}
@@ -16,15 +16,16 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--cream-
 .tag{font-style:italic;opacity:.9}
 .small{font-size:.875rem;opacity:.85}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
-.footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;font-weight:500;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px}
 .footer a:hover{color:#fff}
 .bottom{margin-top:16px;border-top:1px solid rgba(237,234,226,.25);padding-top:4px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;font-size:.875rem}
 .bottom span{color:rgba(237,234,226,.85)}
-.bottom a.admin{font-weight:400;color:rgba(237,234,226,.85);font-size:.875rem}
+.bottom a.admin{font-weight:400;color:rgba(237,234,226,.85);font-size:.875rem;text-decoration:none}
+.bottom a.admin:hover,.bottom a.admin:focus-visible{text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="spacer">Page content above the footer (mockup).</div>
+<div class="spacer"></div>
 <footer class="footer">
   <div class="inner">
     <p class="title">KhayrCape Experiences</p>

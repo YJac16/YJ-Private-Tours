@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mobile · Yaseen Jacobs · KhayrCape Experiences (mockup)</title>
+<title>Yaseen Jacobs · KhayrCape Experiences</title>
 <link rel="stylesheet" href="assets/base.css">
-<!-- card-mobile.html: same responsive page as card.html; open at 390px (and 360px) wide. -->
 <style>
 body{display:flex;justify-content:center;padding:16px}
-.card{width:100%;max-width:440px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(58,69,51,.25);background:var(--cream-light)}
+.card{width:100%;min-width:0;max-width:440px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(58,69,51,.25);background:var(--cream-light)}
 .logo-panel{background:var(--green);color:var(--cream);text-align:center;padding:36px 20px 30px}
 .logo-panel img{width:120px;height:auto;display:block;margin:0 auto 16px}
 .logo-panel h1{margin:0;font-size:1.25rem;letter-spacing:.22em;font-weight:600}
@@ -22,11 +21,11 @@ body{display:flex;justify-content:center;padding:16px}
 .details{list-style:none;margin:0 0 20px;padding:0;text-align:center;font-size:1rem}
 .details li{padding:3px 0}
 .details a{text-decoration:none}
+.tap{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px}
 .actions{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn-wa{min-height:60px;font-size:1.125rem}
 @media (max-width:360px){.row{grid-template-columns:1fr}}
-.note{margin:14px 0 0;font-size:.875rem;text-align:center;color:#4B5844}
 </style>
 </head>
 <body>
@@ -42,28 +41,26 @@ body{display:flex;justify-content:center;padding:16px}
     <h2 class="name">Yaseen Jacobs</h2>
     <p class="role">Tour Guide</p>
     <ul class="details">
-      <li><a href="tel:+27823277446">+27 82 327 7446</a></li>
-      <li><a href="mailto:hello.khayrcapeexperiences@gmail.com">hello.khayrcapeexperiences@gmail.com</a></li>
+      <li><a class="tap" href="tel:+27823277446">+27 82 327 7446</a></li>
+      <li><a class="tap" href="mailto:hello.khayrcapeexperiences@gmail.com">hello.khayrcapeexperiences@gmail.com</a></li>
       <li>khayrcapeexperiences.com</li>
       <li>Cape Town, South Africa</li>
       <li>Registered tourist guide WC16134</li>
     </ul>
     <div class="actions">
       <a class="btn btn-primary btn-wa" href="https://wa.me/27823277446">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>
-        Chat on WhatsApp</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/></svg>Chat on WhatsApp</a>
       <div class="row">
-        <a class="btn" href="tel:+27823277446">Call</a>
-        <a class="btn" href="mailto:hello.khayrcapeexperiences@gmail.com">Email</a>
+        <a class="btn" href="tel:+27823277446"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+        <a class="btn" href="mailto:hello.khayrcapeexperiences@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email</a>
       </div>
-      <a class="btn" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AFN%3AYaseen%20Jacobs%0AORG%3AKhayrCape%20Experiences%0ATITLE%3ATour%20Guide%0ATEL%3BTYPE%3DCELL%3A%2B27823277446%0AEMAIL%3Ahello.khayrcapeexperiences%40gmail.com%0AURL%3Ahttps%3A%2F%2Fkhayrcapeexperiences.com%0AADR%3B%3B%3B%3BCape%20Town%3B%3B%3BSouth%20Africa%0AEND%3AVCARD%0A" download="Yaseen-Jacobs-KhayrCape.vcf">Save to contacts</a>
-      <a class="btn" href="https://wa.me/?text=Yaseen%20Jacobs%20%C2%B7%20KhayrCape%20Experiences%20https%3A%2F%2Fkhayrcapeexperiences.com%2Fcard" target="_blank" rel="noopener">Share</a>
+      <a class="btn" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AFN%3AYaseen%20Jacobs%0AORG%3AKhayrCape%20Experiences%0ATITLE%3ATour%20Guide%0ATEL%3BTYPE%3DCELL%3A%2B27823277446%0AEMAIL%3Ahello.khayrcapeexperiences%40gmail.com%0AURL%3Ahttps%3A%2F%2Fkhayrcapeexperiences.com%0AADR%3B%3B%3B%3BCape%20Town%3B%3B%3BSouth%20Africa%0AEND%3AVCARD%0A" download="Yaseen-Jacobs-KhayrCape.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save to contacts</a>
+      <a class="btn" href="https://wa.me/?text=Yaseen%20Jacobs%20%C2%B7%20KhayrCape%20Experiences%20https%3A%2F%2Fkhayrcapeexperiences.com%2Fcard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</a>
       <div class="row">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Town%2C%20South%20Africa" target="_blank" rel="noopener">Directions</a>
-        <a class="btn" href="https://khayrcapeexperiences.com" target="_blank" rel="noopener">Website</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cape%20Town%2C%20South%20Africa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a>
+        <a class="btn" href="https://khayrcapeexperiences.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>Website</a>
       </div>
     </div>
-    <p class="note">Mockup: no QR code on this page. WhatsApp and Website buttons replace the two printed QR codes.</p>
   </section>
 </main>
 </body>
