@@ -10,7 +10,8 @@
     "test:home-faq": "cd client && NODE_PATH=./node_modules npx tsx --tsconfig tsconfig.prerender.json ../scripts/home-faq-link-unit.ts",
     "test:display-currency": "npx tsx scripts/display-currency-api-import-unit.ts && npx tsx scripts/display-currency-public-format-unit.ts && npx tsx scripts/display-currency-fx-unit.ts && npx tsx scripts/display-currency-fx-response-unit.ts && npx tsx scripts/display-currency-fx-cache-unit.ts && npx tsx scripts/display-currency-locale-unit.ts && npx tsx scripts/display-currency-import-direction-unit.ts && npx tsx scripts/display-currency-jsonld-llms-unit.ts && npx tsx scripts/display-currency-public-zar-wording-unit.ts && npx tsx scripts/display-currency-fx-failure-unit.ts && npx tsx scripts/display-currency-checkout-parity-unit.ts",
     "deploy": "npx vercel --prod",
-    "deploy:preview": "npx vercel"
+    "deploy:preview": "npx vercel",
+    "test:hubs": "npx tsx scripts/hubs-driver-price-and-routing-unit.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

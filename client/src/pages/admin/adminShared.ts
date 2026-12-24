@@ -3,6 +3,7 @@ import type { Tour } from '../../lib/bookingApi'
 export const ADMIN_PIN_KEY = 'yj_admin_pin'
 
 export type AdminTabId =
+  | 'today'
   | 'pricing'
   | 'templates'
   | 'quotes'
@@ -18,6 +19,7 @@ export type AdminTabId =
   | 'customers'
 
 export const ADMIN_TABS: { id: AdminTabId; label: string }[] = [
+  { id: 'today', label: 'Today' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'templates', label: 'Experience Templates' },
   { id: 'quotes', label: 'Quotes' },
