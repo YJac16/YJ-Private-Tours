@@ -2,16 +2,8 @@ import { type FormEvent, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { useAuth, type UserRole } from '../lib/auth'
-
-function hubForRole(role: UserRole | null, from: string) {
-  if (role === 'admin') return '/admin/pricing'
-  if (role === 'driver') return '/driver'
-  if (from.startsWith('/login') || from.startsWith('/signup') || from === '/') {
-    return '/account'
-  }
-  return from
-}
+import { useAuth } from '../lib/auth'
+import { hubForRole } from '../lib/hubConfig'
 
 export default function LoginPage() {
   const { signIn, mockSignIn, supabaseConfigured, user, role, loading } =
