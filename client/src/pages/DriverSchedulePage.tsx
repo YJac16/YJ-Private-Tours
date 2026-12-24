@@ -698,3 +698,143 @@ function DriverHubInner() {
                   onChange={(e) => setBlockReason(e.target.value)}
                   className="mt-1 min-h-[46px] w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 text-sm"
                 />
+              </label>
+            </div>
+            <button
+              type="submit"
+              className="kc-hub-tap min-h-[46px] rounded-xl bg-[#46533D] px-5 text-sm font-semibold text-[#F5F3EF]"
+            >
+              Block time
+            </button>
+
+            {unavailable.length > 0 && (
+              <ul className="space-y-2 pt-2">
+                {unavailable.map((u) => (
+                  <li
+                    key={u.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 py-2 text-sm"
+                  >
+                    <span>
+                      <strong>{u.unavailable_date}</strong>
+                      {u.start_time ? ` · ${u.start_time.slice(0, 5)}` : ' · Full day'}
+                      {u.reason ? ` — ${u.reason}` : ''}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!accessToken) return
+                        try {
+                          await driverUnblockAuth(accessToken, u.id)
+                          showToast('Unblocked')
+                          reloadCurrent()
+                        } catch (err) {
+                          setError(err instanceof Error ? err.message : 'Could not unblock')
+                        }
+                      }}
+                      className="kc-hub-tap min-h-[44px] rounded-lg px-3 text-xs font-semibold text-[#8E2F22] hover:bg-[#F7E1DC]"
+                    >
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </form>
+        </div>
+      )}
+
+      {hubTab === 'profile' && (
+        <div className="space-y-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#55614F]">
+              Account & settings
+            </p>
+            <h1 className="mt-1 text-2xl font-bold text-[#222B1E] lg:text-3xl">
+              Driver profile
+            </h1>
+          </div>
+
+          <form
+            onSubmit={onSaveProfile}
+            className="rounded-2xl border border-[#DDD7C9] bg-white p-5 shadow-sm space-y-4"
+          >
+            <label className="block text-sm font-semibold text-[#222B1E]">
+              Full name
+              <input
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                required
+                className="mt-1 min-h-[48px] w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 font-normal"
+              />
+            </label>
+            <label className="block text-sm font-semibold text-[#222B1E]">
+              Languages (comma-separated)
+              <input
+                value={languages}
+                onChange={(e) => setLanguages(e.target.value)}
+                placeholder="English, Afrikaans"
+                className="mt-1 min-h-[48px] w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 font-normal"
+              />
+            </label>
+            <label className="block text-sm font-semibold text-[#222B1E]">
+              Years of experience
+              <input
+                type="number"
+                min={0}
+                value={years}
+                onChange={(e) => setYears(e.target.value)}
+                className="mt-1 min-h-[48px] w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 font-normal"
+              />
+            </label>
+            <label className="block text-sm font-semibold text-[#222B1E]">
+              Bio
+              <textarea
+                rows={3}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] p-3 font-normal"
+              />
+            </label>
+            <label className="block text-sm font-semibold text-[#222B1E]">
+              Photo URL
+              <input
+                type="url"
+                value={photoUrl}
+                onChange={(e) => setPhotoUrl(e.target.value)}
+                placeholder="https://…"
+                className="mt-1 min-h-[48px] w-full rounded-xl border border-[#DDD7C9] bg-[#F5F3EF] px-3 font-normal"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={profileSaving}
+              className="kc-hub-tap min-h-[48px] rounded-xl bg-[#46533D] px-6 text-sm font-semibold text-[#F5F3EF] disabled:opacity-60"
+            >
+              {profileSaving ? 'Saving…' : 'Save profile'}
+            </button>
+          </form>
+
+          <AddToHomeScreenRow appName={KHAYRCAPE_APP_NAMES.driver} />
+
+          <div className="rounded-2xl border border-[#DDD7C9] bg-white p-4">
+            <button
+              type="button"
+              onClick={() => signOut()}
+              className="kc-hub-tap min-h-[46px] w-full rounded-xl border border-[#F0C8C0] bg-[#F7E1DC]/50 px-4 text-sm font-semibold text-[#8E2F22]"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+      )}
+    </HubShell>
+  )
+}
+
+export default function DriverSchedulePage() {
+  return (
+    <RequireAuth roles={['driver', 'admin']}>
+      <DriverHubInner />
+    </RequireAuth>
+  )
+}
