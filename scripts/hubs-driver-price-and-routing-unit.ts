@@ -89,4 +89,11 @@ assert.equal(KHAYRCAPE_HUB_HOSTS.portal, 'portal.khayrcape.com')
 assert.equal(KHAYRCAPE_HUB_HOSTS.admin, 'admin.khayrcape.com')
 assert.equal(KHAYRCAPE_APP_NAMES.client, 'KhayrCape Clients')
 
+// 5. KC admin opens on Today home
+const adminBizSrc = readFileSync(
+  resolve(process.cwd(), 'client/src/pages/admin/AdminBusinessPage.tsx'),
+  'utf8'
+)
+assert.equal(adminBizSrc.includes("useState<AdminTabId>('today')"), true, 'AdminBusinessPage must open on today home')
+
 console.log('hubs-driver-price-and-routing-unit: ok')
