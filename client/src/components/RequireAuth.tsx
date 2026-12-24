@@ -1,11 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth, type UserRole } from '../lib/auth'
-
-function hubForRole(role: UserRole) {
-  if (role === 'admin') return '/admin/pricing'
-  if (role === 'driver') return '/driver'
-  return '/account'
-}
+import { hubForRole } from '../lib/hubConfig'
+import { HubLoadingScreen } from './hub/HubLoadingScreen'
 
 export function RequireAuth({
   roles,
@@ -18,11 +14,13 @@ export function RequireAuth({
   const location = useLocation()
 
   if (loading) {
-    return (
-      <div className="min-h-[50vh] flex items-center justify-center bg-brand-cream-light text-brand-green">
-        Loading…
-      </div>
-    )
+    const loaderVariant =
+      roles?.length === 1 && roles[0] === 'admin'
+        ? 'admin'
+        : roles?.includes('driver')
+        ? 'driver'
+        : 'client'
+    return <HubLoadingScreen variant={loaderVariant} />
   }
 
   if (!user) {
