@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Profile – mockup</title>
+<link rel="stylesheet" href="../assets/hub.css">
+<script src="../assets/hub.js"></script>
+</head>
+<body class="brand-kc ">
+<div class="app">
+<div class="mock"><span>MOCKUP · after · KhayrCape driver view (role: driver)</span><span class="ex">Example data</span></div>
+<aside class="side" aria-label="Driver hub navigation">
+  <div class="sb"><span class="mark img-mark-green" aria-hidden="true"></span><div class="brandname">KhayrCape<small style="display:block">Driver hub</small></div></div>
+  <nav aria-label="Driver hub"><a href="kc-driver-today.html"><i data-ico="car"></i><span>Today's trips</span></a><a href="kc-driver-calendar.html"><i data-ico="cal"></i><span>My calendar</span></a><a href="kc-driver-profile.html" aria-current="page"><i data-ico="user"></i><span>Profile</span></a></nav>
+  <div class="su"><span class="avatar" aria-hidden="true">ED</span><div><b>Example Driver</b>Example account</div><a class="iconbtn" href="#" aria-label="Sign out" style="border:0"><i data-ico="out"></i></a></div>
+</aside>
+<div class="desk-top"><span class="host"><i data-ico="shield"></i> <span data-host="khayrcapePortal"></span></span><div class="spacer"></div>
+  <a class="iconbtn" href="#" aria-label="Notifications"><i data-ico="bell"></i><span class="dot"></span></a><span class="who">Example Driver</span></div>
+<header class="top">
+  <a class="iconbtn" href="#" aria-label="Back" style="display:none"><i data-ico="back"></i></a>
+  <span class="mark img-mark-green" aria-hidden="true"></span><div class="brandname">KhayrCape<small style="display:block">Driver hub</small></div>
+  <div class="spacer"></div>
+  <a class="iconbtn" href="#" aria-label="Notifications"><i data-ico="bell"></i><span class="dot"></span></a>
+  <a class="avatar" href="#" aria-label="Profile: Example Driver">ED</a>
+</header>
+<main id="main">
+<div class="skel" aria-hidden="true" aria-busy="true"></div>
+<div class="real page">
+
+<div class="hello"><h1>Profile</h1><p>Example Driver</p></div>
+<form class="card" onsubmit="return false">
+  <label class="field" style="margin-top:0">Full name<input value="Example Driver"></label>
+  <label class="field">Email<input value="driver@example.com"></label>
+  <label class="field">Phone<input value="Example phone"></label>
+  <label class="field">Vehicle<input value="Example Vehicle"></label>
+  <button class="btn btn-primary btn-block" type="submit" data-toast="Profile saved." style="margin-top:14px">Save profile</button>
+</form>
+<ul class="list" style="margin-top:12px"><li><button class="row" type="button"><span class="ri"><i data-ico="out"></i></span><span class="rt"><b>Sign out</b></span></button></li></ul>
+
+</div>
+</main>
+<nav class="tabbar" aria-label="Driver hub tabs"><a class="tab" href="kc-driver-today.html"><span class="ind"></span><i data-ico="car"></i><span>Today</span></a><a class="tab" href="kc-driver-calendar.html"><span class="ind"></span><i data-ico="cal"></i><span>Calendar</span></a><a class="tab" href="kc-driver-profile.html" aria-current="page"><span class="ind"></span><i data-ico="user"></i><span>Profile</span></a></nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-msg="Profile saved."><i data-ico="check"></i><span class="tm"></span></div>
+</body>
+</html>
