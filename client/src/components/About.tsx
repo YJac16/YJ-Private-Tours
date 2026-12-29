@@ -12,19 +12,19 @@ export default function About() {
         </p>
         <ul className="space-y-3 text-brand-green/90">
           <li className="flex items-start gap-2">
-            <span className="text-brand-green/70 mt-1">•</span>
+            <span className="text-brand-green/85 mt-1">•</span>
             <span><strong className="text-brand-green">Private tours</strong> — Your group only, no strangers.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-brand-green/70 mt-1">•</span>
+            <span className="text-brand-green/85 mt-1">•</span>
             <span><strong className="text-brand-green">Family-friendly pacing</strong> — No rush; time for rest and reflection.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-brand-green/70 mt-1">•</span>
+            <span className="text-brand-green/85 mt-1">•</span>
             <span><strong className="text-brand-green">Cultural sensitivity</strong> — Halal-friendly options and awareness of your needs.</span>
           </li>
           <li className="flex items-start gap-2">
-            <span className="text-brand-green/70 mt-1">•</span>
+            <span className="text-brand-green/85 mt-1">•</span>
             <span><strong className="text-brand-green">Pre-booked only</strong> — All tours are arranged in advance for a smooth experience.</span>
           </li>
         </ul>

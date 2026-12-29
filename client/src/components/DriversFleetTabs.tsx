@@ -313,7 +313,7 @@ export default function DriversFleetTabs() {
                         {tour.bullets.join(' · ')}
                       </p>
                       {tour.smallPrint && (
-                        <p className="text-[11px] text-brand-green/70 leading-snug">
+                        <p className="text-[11px] text-brand-green/85 leading-snug">
                           {tour.smallPrint}
                         </p>
                       )}
@@ -354,7 +354,7 @@ export default function DriversFleetTabs() {
                   <h3 className="text-xl sm:text-2xl font-bold text-brand-green leading-snug">
                     Meet Your Private Cape Town Guide
                   </h3>
-                  <p className="text-brand-gold font-semibold mt-1">Yaseen</p>
+                  <p className="text-[#7A5E2E] font-semibold mt-1">Yaseen</p>
                 </div>
                 <p className="text-sm sm:text-base text-brand-green/90 leading-relaxed">
                   Local Cape Town guide offering private, flexible
@@ -386,12 +386,12 @@ export default function DriversFleetTabs() {
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
                   {'premium' in v && v.premium ? (
-                    <p className="text-xs font-bold uppercase tracking-wide text-brand-gold">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#7A5E2E]">
                       Premium Experience
                     </p>
                   ) : null}
                   <h3 className="text-lg font-bold text-brand-green">{v.name}</h3>
-                  <p className="text-sm font-semibold text-brand-green/80">
+                  <p className="text-sm font-semibold text-brand-green/85">
                     {v.subtitle}
                   </p>
                   <p className="text-sm text-brand-green/90 leading-snug">{v.intro}</p>
@@ -400,7 +400,7 @@ export default function DriversFleetTabs() {
                       <li key={f}>· {f}</li>
                     ))}
                   </ul>
-                  <p className="text-xs text-brand-green/70 mt-auto pt-2 italic">
+                  <p className="text-xs text-brand-green/85 mt-auto pt-2 italic">
                     {v.tagline}
                   </p>
                 </div>

@@ -42,7 +42,7 @@ export default function Navbar() {
     if (!user) {
       return (
         <Link
-          to="/login"
+          to="/account"
           onClick={closeMobile}
           className={
             mobile
@@ -222,7 +222,7 @@ export default function Navbar() {
           className="px-4 pb-4 pt-2 bg-brand-cream border-t border-brand-cream-dark flex flex-col gap-1"
           aria-label="Primary mobile"
         >
-          <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-brand-green/55">
+          <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-brand-green/85">
             Explore
           </p>
           {mobileMenuNav.map((item) => {
@@ -239,7 +239,7 @@ export default function Navbar() {
               </Link>
             )
           })}
-          <p className="px-2 pt-3 text-[11px] font-semibold uppercase tracking-wide text-brand-green/55">
+          <p className="px-2 pt-3 text-[11px] font-semibold uppercase tracking-wide text-brand-green/85">
             Account
           </p>
           <AuthLinks mobile />

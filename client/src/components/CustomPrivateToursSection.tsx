@@ -14,7 +14,7 @@ export default function CustomPrivateToursSection() {
         </p>
         <Link
           to="/custom-tours"
-          className="inline-flex items-center justify-center min-h-12 px-8 py-3 bg-brand-gold hover:bg-brand-gold/90 text-brand-green font-semibold rounded-xl transition-colors shadow-md"
+          className="inline-flex items-center justify-center min-h-12 px-8 py-3 bg-brand-gold hover:bg-brand-gold-light text-[#222B1E] font-semibold rounded-xl transition-colors shadow-md"
         >
           Plan a custom tour
         </Link>

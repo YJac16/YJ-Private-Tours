@@ -58,7 +58,7 @@ export default function Footer() {
             Cookies
           </Link>
         </div>
-        <p className="text-sm text-brand-cream/70 pt-4">
+        <p className="text-sm text-brand-cream/85 pt-4">
           © {new Date().getFullYear()} KhayrCape Experiences. All rights reserved.
         </p>
       </div>

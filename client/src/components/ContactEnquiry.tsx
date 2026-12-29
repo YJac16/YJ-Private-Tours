@@ -140,7 +140,7 @@ export default function ContactEnquiry() {
               className="mt-1 w-full rounded-lg border border-brand-cream-dark px-3 py-2 bg-white"
             />
           </label>
-          <p className="text-xs text-brand-green/70">
+          <p className="text-xs text-brand-green/85">
             By continuing you acknowledge our{' '}
             <Link to="/privacy" className="underline font-medium">
               Privacy Policy
