@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { HiOutlineLocationMarker, HiOutlinePhone } from 'react-icons/hi'
 import { WA_PHONE_E164 } from '../lib/whatsappLinks'
-import { COMPANY_REGISTRATION_LABEL, GUIDE_REGISTRATION_LABEL } from '../seo/siteConfig'
+import { COMPANY_REGISTRATION_LABEL } from '../seo/siteConfig'
 
 const WA_DISPLAY = '+27 82 327 7446'
 const WA_HREF = `https://wa.me/${WA_PHONE_E164}`
@@ -14,7 +14,6 @@ export default function Footer() {
           KhayrCape Experiences
         </p>
         <p className="text-brand-cream/90 italic">Private Journeys, Thoughtfully Guided.</p>
-        <p className="text-sm text-brand-cream/85">{GUIDE_REGISTRATION_LABEL}</p>
         <p className="text-sm text-brand-cream/85">{COMPANY_REGISTRATION_LABEL}</p>
         <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-6 text-brand-cream/80">
           <span className="inline-flex items-center gap-2">
@@ -27,7 +26,7 @@ export default function Footer() {
             href={WA_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
+            className="inline-flex items-center gap-2 min-h-11 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
           >
             <HiOutlinePhone className="text-lg shrink-0" aria-hidden />
             WhatsApp {WA_DISPLAY}
@@ -36,25 +35,25 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-brand-cream/80 text-sm sm:text-base">
           <Link
             to="/book"
-            className="text-brand-cream underline underline-offset-2 hover:text-white font-medium"
+            className="inline-flex items-center min-h-11 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
           >
             Book a tour
           </Link>
           <Link
             to="/terms"
-            className="text-brand-cream underline underline-offset-2 hover:text-white font-medium"
+            className="inline-flex items-center min-h-11 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
           >
             Terms &amp; Conditions
           </Link>
           <Link
             to="/privacy"
-            className="text-brand-cream underline underline-offset-2 hover:text-white font-medium"
+            className="inline-flex items-center min-h-11 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
           >
             Privacy Policy
           </Link>
           <Link
             to="/cookies"
-            className="text-brand-cream underline underline-offset-2 hover:text-white font-medium"
+            className="inline-flex items-center min-h-11 text-brand-cream underline underline-offset-2 hover:text-white font-medium"
           >
             Cookies
           </Link>

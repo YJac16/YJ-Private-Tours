@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom'
+import LoginPage from '../pages/LoginPage'
 import { useAuth, type UserRole } from '../lib/auth'
 import { hubForRole } from '../lib/hubConfig'
 import { HubLoadingScreen } from './hub/HubLoadingScreen'
@@ -24,9 +25,11 @@ export function RequireAuth({
   }
 
   if (!user) {
-    return (
-      <Navigate to="/login" replace state={{ from: location.pathname }} />
-    )
+    // Portal routes (/account, /driver, /admin) show the shared sign-in form in
+    // place, so an installed portal app stays on its own URL and manifest.
+    // After sign-in, LoginPage routes by role (admin -> /admin/pricing,
+    // driver -> /driver, client -> /account).
+    return <LoginPage />
   }
 
   if (!role) {

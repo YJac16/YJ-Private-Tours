@@ -121,8 +121,34 @@ function injectRouteBody(html, bodyHtml) {
   return html.replace('<div id="root"></div>', wrapped)
 }
 
+/**
+ * The home hero preload only belongs on the home page. Experience pages get a
+ * preload for their own first gallery photo (small WebP variants in /opt).
+ */
+const OPT_HEROES = {
+  '/experience/peninsula': 'chapmans-peak',
+  '/experience/city': 'bo-kaap',
+  '/experience/sunset': 'camps-bay-cape-town',
+  '/experience/winelands': 'unsplash-franschhoek-vineyard-mountains',
+  '/experience/hermanus': 'hermanus-cliff-path-coast',
+}
+
+function adjustHeroPreload(html, routePath) {
+  const homePreload = /\s*<link rel="preload" as="image"[^>]*data-home-hero-preload \/>/
+  if (routePath === '/') return html
+  let out = html.replace(homePreload, '')
+  const hero = OPT_HEROES[routePath]
+  if (hero) {
+    const tag = `    <link rel="preload" as="image" type="image/webp" href="/opt/${hero}-800.webp" imagesrcset="/opt/${hero}-480.webp 480w, /opt/${hero}-800.webp 800w" imagesizes="(min-width: 768px) 52vw, 92vw" fetchpriority="high" />`
+    out = out.replace('</head>', `${tag}
+  </head>`)
+  }
+  return out
+}
+
 function writeRouteHtml(route, templateHtml, bodyHtml) {
   let html = injectRouteMeta(templateHtml, route)
+  html = adjustHeroPreload(html, route.path)
   html = injectRouteBody(html, bodyHtml)
   if (route.path === '/') {
     fs.writeFileSync(path.join(DIST, 'index.html'), html, 'utf8')

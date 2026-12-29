@@ -7,15 +7,57 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="KhayrCape" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!--
+      No manifest on the public website: only the admin portal and the client
+      portal (drivers sign in there too) are installable web apps. The inline
+      script below adds the matching portal manifest on portal routes only.
+    -->
+    <script>
+      (function () {
+        var p = location.pathname.replace(/\/+$/, '') || '/';
+        var portal = null;
+        if (p === '/admin' || p.indexOf('/admin/') === 0) portal = 'admin';
+        else if (p === '/account' || p.indexOf('/account/') === 0 || p === '/driver' || p.indexOf('/driver/') === 0) portal = 'client';
+        window.__kcPortal = portal;
+        if (portal) {
+          var link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = '/manifests/' + portal + '.webmanifest';
+          document.head.appendChild(link);
+          var metas = [
+            ['apple-mobile-web-app-capable', 'yes'],
+            ['mobile-web-app-capable', 'yes'],
+            ['apple-mobile-web-app-title', portal === 'admin' ? 'KC Admin' : 'KC Clients'],
+            ['apple-mobile-web-app-status-bar-style', 'default']
+          ];
+          for (var i = 0; i < metas.length; i++) {
+            var m = document.createElement('meta');
+            m.name = metas[i][0];
+            m.content = metas[i][1];
+            document.head.appendChild(m);
+          }
+          var apple = document.querySelector('link[rel="apple-touch-icon"]');
+          if (apple) apple.href = '/icons/' + portal + '-apple-180.png';
+        }
+        // Retire any old site-wide service worker and its caches (none ship now).
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (keys) {
+            keys.forEach(function (k) { caches.delete(k); });
+          }).catch(function () {});
+        }
+      })();
+    </script>
+    <link rel="preload" as="image" type="image/webp" href="/opt/cape-town-banner-800.webp" imagesrcset="/opt/cape-town-banner-480.webp 480w, /opt/cape-town-banner-800.webp 800w, /opt/cape-town-banner-1200.webp 1200w" imagesizes="(min-width: 768px) 46vw, 92vw" fetchpriority="high" data-home-hero-preload />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KhayrCape Experiences — Private Muslim-Friendly Cape Town Tours</title>
     <meta
       name="description"
-      content="Private Cape Town tours with a registered local guide — City & Culture, Cape Peninsula, Halal-friendly Winelands, and Ocean Sunset experiences. Book online or WhatsApp."
+      content="Private Cape Town tours — City & Culture, Cape Peninsula, Halal-friendly Winelands, and Ocean Sunset experiences. Book online or WhatsApp."
     />
     <meta name="theme-color" content="#EDEAE2" />
     <link rel="canonical" href="https://khayrcapeexperiences.com/" />
@@ -25,7 +67,7 @@
     <meta property="og:title" content="KhayrCape Experiences — Private Muslim-Friendly Cape Town Tours" />
     <meta
       property="og:description"
-      content="Private Cape Town tours with a registered local guide — City & Culture, Peninsula, Halal-friendly Winelands, and Sunset. Book online or WhatsApp."
+      content="Private Cape Town tours — City & Culture, Peninsula, Halal-friendly Winelands, and Sunset. Book online or WhatsApp."
     />
     <meta property="og:url" content="https://khayrcapeexperiences.com/" />
     <meta property="og:image" content="https://khayrcapeexperiences.com/cape-town-og.jpg" />

@@ -75,18 +75,18 @@ export default function CookieBanner() {
         <div className="flex items-center gap-2 max-w-6xl mx-auto min-h-10">
           <p className="text-[11px] leading-tight text-brand-green/90 flex-1 min-w-0">
             Essential cookies only.{' '}
-            <Link to="/cookies" className="underline font-semibold text-brand-green">
+            <Link to="/cookies" className="inline-flex items-center min-h-11 px-1 underline font-semibold text-brand-green">
               Cookie Policy
             </Link>
             {' · '}
-            <Link to="/privacy" className="underline font-semibold text-brand-green whitespace-nowrap">
+            <Link to="/privacy" className="inline-flex items-center min-h-11 px-1 underline font-semibold text-brand-green whitespace-nowrap">
               Privacy
             </Link>
           </p>
           <button
             type="button"
             onClick={accept}
-            className="shrink-0 min-h-9 px-3 rounded-md bg-brand-green text-brand-cream text-xs font-semibold hover:opacity-95"
+            className="shrink-0 min-h-11 px-3 rounded-md bg-brand-green text-brand-cream text-xs font-semibold hover:opacity-95"
           >
             Accept
           </button>
@@ -98,7 +98,7 @@ export default function CookieBanner() {
         <div className="max-w-3xl mx-auto rounded-2xl border border-brand-cream-dark bg-brand-cream shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
           <p className="text-sm text-brand-green/90 flex-1 leading-relaxed">
             We use essential cookies and similar storage to keep you signed in and run bookings. See our{' '}
-            <Link to="/cookies" className="underline font-semibold text-brand-green">
+            <Link to="/cookies" className="inline-flex items-center min-h-11 px-1 underline font-semibold text-brand-green">
               Cookie Policy
             </Link>{' '}
             and{' '}

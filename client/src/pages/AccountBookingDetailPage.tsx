@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { tourDisplayName } from '../lib/tourDisplayNames'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { HubShell, type HubNavItem } from '../components/hub/HubShell'
 import { KHAYRCAPE_HUB_HOSTS } from '../lib/hubConfig'
@@ -183,7 +184,7 @@ function DetailInner() {
                   </p>
                 )}
                 <p className="text-brand-green/90">
-                  {booking.tour?.name ?? 'Tour'}
+                  {(booking.tour ? tourDisplayName(booking.tour.slug, booking.tour.name) : '') ?? 'Tour'}
                   {booking.vehicle?.name ? ` · ${booking.vehicle.name}` : ''}
                   {booking.driver?.full_name || booking.driver?.name
                     ? ` · ${booking.driver.full_name || booking.driver.name}`

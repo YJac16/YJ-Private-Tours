@@ -1,0 +1,61 @@
+/**
+ * Perceptual hash (dHash) of each site photo, so the same picture saved under two paths
+ * (e.g. /cape-point.jpg and /experiences/cape-point.jpg, which differ only in
+ * compression) counts as one photo.
+ */
+const PHOTO_HASH: Record<string, string> = {
+  '/Full logo.png': '2814b2b216c0c802',
+  '/KhayrCape Experiences Logo.png': '2532161609b2b10c',
+  '/Mercedes Benz.png': '6f1efacddcced4f1',
+  '/Suzuki XL6.jpg': '900064e009a3d84c',
+  '/Toyota Corolla Cross.jpg': '2025a7162d69e1e3',
+  '/android-chrome-192x192.png': '8c33e8ccccd83144',
+  '/android-chrome-512x512.png': '8c33e8ccccd83144',
+  '/apple-touch-icon.png': '8c33e8ccccd83104',
+  '/blouberg-1.JPG': '261e0703c01830da',
+  '/blouberg.JPG': '0061f092cbec1e84',
+  '/bo-kaap-table-mountain.JPG': '6fc769528f1d83b0',
+  '/bo-kaap.jpg': '96070c0c29050593',
+  '/boulders-beach.jpg': '031e4e6e31b3ad5b',
+  '/campsbay-1.JPG': 'ff7c000013f3b676',
+  '/campsbay.JPG': '18fce425e1d4f2e2',
+  '/cape-point.jpg': 'c1890c90270f1802',
+  '/cape-town-banner.jpg': '4f73f0bcb0494d2d',
+  '/cape-town-og.jpg': '0ff0c03cb8284dc5',
+  '/chapmans-peak.jpg': '101100815171360e',
+  '/clifton.JPG': '8aec0caf151c4a59',
+  '/driver-yaseen.JPG': '5339197c6c3a383c',
+  '/favicon-16x16.png': '0e33e8ccccd83186',
+  '/favicon-32x32.png': '8c33e8ccccd8318c',
+  '/full-logo-white-out-no-background.png': '004d0d0ccd2f0a80',
+  '/kirstenbosch-botanical-gardens.jpg': 'd0f03130a0085261',
+  '/logo vector.png': '8c33e8ccccd83144',
+  '/logo-vector-no-background.png': '0e0f333333330f0e',
+  '/muizenberg.jpg': 'e2d0c4113397f179',
+  '/proteas.jpg': 'c9c71e1b33331204',
+  '/winelands.jpg': 'd34158712930f903',
+  '/experiences/bo-kaap.jpg': '96070c0c29050593',
+  '/experiences/boulders-penguins.jpg': '031e4e6e31b3ad5b',
+  '/experiences/camps-bay-cape-town.jpg': '18fce425e1d4f2e2',
+  '/experiences/cape-point.jpg': 'c1890c90270f1802',
+  '/experiences/cape-town-city-hall.jpg': 'b5799a92929a971f',
+  '/experiences/chapmans-peak.jpg': '101100815171360e',
+  '/experiences/clifton-coast.jpg': '8aec0caf151c4a59',
+  '/experiences/companies-garden.jpg': '67c747b7938fc7cf',
+  '/experiences/halal-meal-pause.jpg': 'ab0dada9c94d1b88',
+  '/experiences/hermanus-cliff-path-2.jpg': '3899461a36230305',
+  '/experiences/hermanus-cliff-path-coast.jpg': '99490113b327739b',
+  '/experiences/hermanus-cliff-path-view.jpg': '2f2fe343b3d7d596',
+  '/experiences/hermanus-view-from-cliff.jpg': '67cd373c9c61b090',
+  '/experiences/overberg-landscape.jpg': '1f07030f6233054f',
+  '/experiences/southern-right-whale.jpg': '1f0713b337337737',
+  '/experiences/stellenbosch-vineyards.jpg': '66e1b414d3c8b8b1',
+  '/experiences/unsplash-franschhoek-vineyard-mountains.jpg': 'ffefcf1a98c11164',
+  '/experiences/unsplash-signal-hill-cape-town-dawn.jpg': '010d1330204fdba3',
+  '/experiences/unsplash-stellenbosch-vineyard-field.jpg': '131524931d0f5b10',
+  '/experiences/unsplash-va-waterfront-harbour.jpg': '1f1d37121f373737',
+}
+
+export function photoIdentity(src: string): string {
+  return PHOTO_HASH[src] ?? src
+}

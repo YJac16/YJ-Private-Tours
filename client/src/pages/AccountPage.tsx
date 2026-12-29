@@ -1,4 +1,5 @@
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
+import { tourDisplayName } from '../lib/tourDisplayNames'
 import { Link, useSearchParams } from 'react-router-dom'
 import InformedConsentForm from '../components/InformedConsentForm'
 import { RequireAuth } from '../components/RequireAuth'
@@ -387,7 +388,7 @@ function AccountInner() {
                     Next booking
                   </p>
                   <h2 className="mt-1 text-xl font-bold">
-                    {nextBooking.tour?.name || 'Private Cape Town experience'}
+                    {(nextBooking.tour ? tourDisplayName(nextBooking.tour.slug, nextBooking.tour.name) : '') || 'Private Cape Town experience'}
                   </h2>
                   <p className="mt-1 text-sm text-[#EDEAE2]">
                     {nextBooking.booking_date} · {nextBooking.start_time.slice(0, 5)}
@@ -500,7 +501,7 @@ function AccountInner() {
                             {b.booking_date} · {b.start_time.slice(0, 5)}
                           </p>
                           <p className="font-bold text-[#222B1E]">
-                            {b.tour?.name || 'Private experience'}
+                            {(b.tour ? tourDisplayName(b.tour.slug, b.tour.name) : '') || 'Private experience'}
                           </p>
                         </div>
                         <div className="text-right">
@@ -605,7 +606,7 @@ function AccountInner() {
                           {b.booking_reference ? ` · Ref ${b.booking_reference}` : ''}
                         </p>
                         <h2 className="mt-0.5 text-base font-bold text-[#222B1E]">
-                          {b.tour?.name || 'Private experience'}
+                          {(b.tour ? tourDisplayName(b.tour.slug, b.tour.name) : '') || 'Private experience'}
                         </h2>
                         <p className="text-sm text-[#4C5846]">
                           {b.vehicle?.name || 'Private vehicle'}

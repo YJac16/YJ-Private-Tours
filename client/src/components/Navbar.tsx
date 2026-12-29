@@ -149,21 +149,27 @@ export default function Navbar() {
         <button
           type="button"
           onClick={goHome}
-          className="flex items-center shrink-0"
+          className="flex items-center min-w-0 min-h-11"
           aria-label="KhayrCape Experiences home"
         >
           <img
-            src="/logo-vector-no-background.png"
-            alt="KhayrCape Experiences"
-            className="h-9 md:h-11 w-auto object-contain"
+            src="/kc-mark-green.svg"
+            alt=""
+            aria-hidden="true"
+            width={36}
+            height={27}
+            className="h-8 md:h-9 w-auto object-contain"
           />
+          <span className="ml-1.5 sm:ml-2 text-[15px] min-[380px]:text-base md:text-xl font-extrabold tracking-tight text-[#222B1E] whitespace-nowrap">
+            KhayrCape <span className="font-medium text-[#4C5846]">Experiences</span>
+          </span>
         </button>
 
         <div className="flex-1 min-w-0 md:hidden" aria-hidden />
 
         <Link
           to="/book"
-          className="md:hidden shrink-0 inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-lg text-brand-cream bg-brand-green hover:bg-brand-green-dark text-sm font-semibold transition-colors"
+          className="md:hidden shrink-0 inline-flex items-center justify-center px-3 min-[380px]:px-4 py-2 min-h-11 rounded-lg text-brand-cream bg-brand-green hover:bg-brand-green-dark text-sm font-semibold transition-colors"
         >
           Book
         </Link>

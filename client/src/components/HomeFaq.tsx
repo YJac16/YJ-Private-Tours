@@ -16,7 +16,7 @@ export default function HomeFaq() {
             {answerBeforeLink}
             <Link
               to="/custom-tours"
-              className="font-semibold text-brand-green underline underline-offset-2"
+              className="inline-flex items-center min-h-11 font-semibold text-brand-green underline underline-offset-2"
             >
               {answerLinkLabel}
             </Link>

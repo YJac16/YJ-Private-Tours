@@ -9,7 +9,19 @@ import CatalogLoadError from './CatalogLoadError'
 import DisplayCurrencySwitcher from '../lib/displayCurrency/components/DisplayCurrencySwitcher'
 import { isDateInSeason, WHALE_SEASON } from '../lib/seasonalVisibility'
 import { HERMANUS_DURATION_LABEL } from '../data/hermanusDuration'
-import { guideRegistration } from '../seo/siteConfig'
+import { photoAlt } from '../lib/photoAlt'
+
+/** Small WebP versions of the home tour-card photos (public/opt). */
+function cardWebp(src: string): { src: string; srcSet: string } | null {
+  const m = src.match(/^\/([a-z-]+)\.(jpg|JPG)$/)
+  if (!m) return null
+  const name = m[1]
+  if (!['bo-kaap', 'cape-point', 'chapmans-peak', 'campsbay', 'winelands'].includes(name)) return null
+  return {
+    src: `/opt/card-${name}-800.webp`,
+    srcSet: `/opt/card-${name}-480.webp 480w, /opt/card-${name}-800.webp 800w`,
+  }
+}
 
 const DRIVER_CHAT_ME = whatsappWithMessage(
   "Hi Yaseen, I'd like to chat with you about booking a tour."
@@ -66,7 +78,7 @@ const timeSlotTours: TimeSlotTour[] = [
   },
   {
     image: '/cape-point.jpg',
-    title: 'Cape Peninsula Highlights (Express)',
+    title: 'Cape Peninsula Experience',
     tourSlug: 'peninsula',
     timeBadge: '12:30 Start',
     duration: '3.5–4.5 hours',
@@ -232,9 +244,9 @@ export default function DriversFleetTabs() {
               <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
                 <DisplayCurrencySwitcher />
               </div>
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-green">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-green">
                 Choose Your Experience
-              </h3>
+              </h2>
               <p className="text-brand-green/90 text-sm sm:text-base mt-2 leading-snug">
                 View details online, then book your private experience.
               </p>
@@ -261,8 +273,12 @@ export default function DriversFleetTabs() {
                   >
                     <div className="aspect-16/10 sm:aspect-4/3 overflow-hidden bg-brand-cream-dark/30">
                       <img
-                        src={tour.image}
-                        alt=""
+                        src={cardWebp(tour.image)?.src ?? tour.image}
+                        srcSet={cardWebp(tour.image)?.srcSet}
+                        sizes="(min-width: 768px) 800px, 92vw"
+                        alt={photoAlt(tour.image, tour.title)}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -339,9 +355,6 @@ export default function DriversFleetTabs() {
                     Meet Your Private Cape Town Guide
                   </h3>
                   <p className="text-brand-gold font-semibold mt-1">Yaseen</p>
-                  <p className="mt-2 inline-flex text-xs font-semibold text-brand-green bg-brand-gold/25 border border-brand-gold/40 rounded-md px-2 py-1">
-                    {guideRegistration.label}
-                  </p>
                 </div>
                 <p className="text-sm sm:text-base text-brand-green/90 leading-relaxed">
                   Local Cape Town guide offering private, flexible
@@ -369,7 +382,7 @@ export default function DriversFleetTabs() {
                 className="bg-brand-cream rounded-xl shadow-md overflow-hidden border border-brand-cream-dark flex flex-col"
               >
                 <div className="aspect-16/10 overflow-hidden bg-brand-cream-dark/30">
-                  <img src={v.image} alt="" className="w-full h-full object-cover" />
+                  <img src={v.image} alt={v.name} loading="lazy" className="w-full h-full object-cover" />
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
                   {'premium' in v && v.premium ? (

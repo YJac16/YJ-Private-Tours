@@ -1,0 +1,17 @@
+{
+  "id": "/admin",
+  "name": "KhayrCape Admin",
+  "short_name": "KC Admin",
+  "description": "Sign in to the KhayrCape admin portal.",
+  "start_url": "/admin/pricing",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#46533D",
+  "theme_color": "#46533D",
+  "lang": "en-ZA",
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

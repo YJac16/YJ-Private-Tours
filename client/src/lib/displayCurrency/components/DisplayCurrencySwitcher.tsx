@@ -33,7 +33,7 @@ export default function DisplayCurrencySwitcher({
         onChange={(e) => setCurrency(e.target.value as DisplayCurrencyCode)}
         className={
           compact
-            ? 'text-[11px] font-semibold text-brand-green/80 bg-transparent border border-brand-green/25 rounded-md pl-1.5 pr-5 py-0.5 cursor-pointer max-w-[4.75rem] appearance-none'
+            ? 'min-h-11 text-xs font-semibold text-brand-green bg-white border border-brand-green/25 rounded-lg pl-2.5 pr-6 cursor-pointer max-w-[5.5rem] appearance-none'
             : 'text-xs font-semibold text-brand-green bg-white/90 border border-brand-cream-dark rounded-lg pl-2 pr-6 py-1.5 cursor-pointer shadow-sm appearance-none'
         }
         aria-label="Display currency"

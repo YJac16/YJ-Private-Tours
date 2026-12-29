@@ -15,9 +15,7 @@ import {
 } from '../lib/bookingApi'
 import { useAuth } from '../lib/auth'
 import { useCatalog } from '../hooks/useCatalog'
-import {
-  guideRegistration,
-} from '../seo/siteConfig'
+import { tourDisplayName } from '../lib/tourDisplayNames'
 import {
   calculatePrice,
   defaultVehicleForGuests,
@@ -46,14 +44,6 @@ const STEPS = [
   'Details',
   'Checkout',
 ] as const
-
-function GuideBadge({ number }: { number: string }) {
-  return (
-    <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-green bg-brand-gold/25 border border-brand-gold/40 rounded-md px-2 py-1">
-      Guide · {number}
-    </span>
-  )
-}
 
 export default function BookPage() {
   const [searchParams] = useSearchParams()
@@ -91,9 +81,6 @@ export default function BookPage() {
   const [consentSigned, setConsentSigned] = useState(false)
   const [guestConsentAck, setGuestConsentAck] = useState(false)
   const [consentLoading, setConsentLoading] = useState(false)
-  const [guideRegistrationNumber, setGuideRegistrationNumber] = useState<string | null>(
-    null
-  )
   const [idempotencyKey, setIdempotencyKey] = useState(() =>
     typeof crypto !== 'undefined' && 'randomUUID' in crypto
       ? crypto.randomUUID()
@@ -219,10 +206,6 @@ export default function BookPage() {
 
   useEffect(() => {
     if (!catalog) return
-
-    setGuideRegistrationNumber(
-      catalog.guide_registration_number?.trim() || guideRegistration.number
-    )
 
     if (tourSlug) {
       const t = catalog.tours.find((x) => x.slug === tourSlug)
@@ -572,7 +555,7 @@ export default function BookPage() {
                   type="button"
                   disabled={i > step}
                   onClick={() => i < step && setStep(i)}
-                  className={`shrink-0 px-2.5 py-1.5 rounded-md text-[11px] font-medium min-h-9 ${
+                  className={`shrink-0 min-w-11 px-2.5 py-1.5 rounded-md text-[11px] font-medium min-h-11 ${
                     i === step
                       ? 'bg-brand-green text-brand-cream'
                       : i < step
@@ -637,7 +620,7 @@ export default function BookPage() {
                               <div className="flex-1 min-w-0 p-4 sm:p-5 space-y-1.5">
                                 <div className="flex flex-wrap justify-between gap-2">
                                   <h3 className="font-bold text-brand-green text-lg">
-                                    {t.name}
+                                    {tourDisplayName(t.slug, t.name)}
                                   </h3>
                                   <span className="text-sm font-semibold text-brand-green shrink-0 text-right">
                                     <PublicPrice
@@ -797,7 +780,7 @@ export default function BookPage() {
                       {liveBreakdown && (
                         <PriceSummary
                           breakdown={liveBreakdown}
-                          tourName={selectedTour?.name}
+                          tourName={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined}
                           vehicleName={selectedVehicle?.name}
                         />
                       )}
@@ -850,9 +833,6 @@ export default function BookPage() {
                                   <h3 className="font-bold text-brand-green">
                                     {d.full_name || d.name}
                                   </h3>
-                                  {guideRegistrationNumber && (
-                                    <GuideBadge number={guideRegistrationNumber} />
-                                  )}
                                   <p className="text-xs text-brand-green/70">
                                     {(d.languages || ['English']).join(' · ')}
                                     {d.years_experience
@@ -875,9 +855,6 @@ export default function BookPage() {
                             <p className="font-bold text-brand-green">
                               {selectedDriver.full_name || selectedDriver.name}
                             </p>
-                            {guideRegistrationNumber && (
-                              <GuideBadge number={guideRegistrationNumber} />
-                            )}
                             <p className="text-xs text-brand-green/70">
                               Your assigned guide
                             </p>
@@ -897,7 +874,7 @@ export default function BookPage() {
                                 )
                               : liveBreakdown
                           }
-                          tourName={selectedTour?.name}
+                          tourName={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined}
                           vehicleName={selectedVehicle?.name}
                           className="max-w-lg"
                         />
@@ -993,7 +970,7 @@ export default function BookPage() {
                         Booking summary
                       </h2>
                       <div className="bg-white border border-brand-cream-dark rounded-2xl p-5 space-y-3 shadow-sm">
-                        <Row label="Experience" value={selectedTour?.name} />
+                        <Row label="Experience" value={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined} />
                         <Row
                           label="Date & time"
                           value={`${date} at ${startTime}`}
@@ -1013,7 +990,7 @@ export default function BookPage() {
                       {breakdown && (
                         <PriceSummary
                           breakdown={breakdown}
-                          tourName={selectedTour?.name}
+                          tourName={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined}
                           vehicleName={selectedVehicle?.name}
                         />
                       )}
@@ -1179,7 +1156,7 @@ export default function BookPage() {
                       {breakdown && (
                         <PriceSummary
                           breakdown={breakdown}
-                          tourName={selectedTour?.name}
+                          tourName={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined}
                           vehicleName={selectedVehicle?.name}
                         />
                       )}
@@ -1190,7 +1167,7 @@ export default function BookPage() {
                       )}
                       <div className="text-sm text-brand-green/85 bg-white border border-brand-cream-dark rounded-xl p-4 space-y-1">
                         <p>
-                          <strong>{selectedTour?.name}</strong> · {date} at{' '}
+                          <strong>{selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : ''}</strong> · {date} at{' '}
                           {startTime}
                         </p>
                         <p>
@@ -1271,7 +1248,7 @@ export default function BookPage() {
                           )
                         : liveBreakdown
                     }
-                    tourName={selectedTour?.name}
+                    tourName={selectedTour ? tourDisplayName(selectedTour.slug, selectedTour.name) : undefined}
                     vehicleName={selectedVehicle?.name}
                     variant="compact"
                   />

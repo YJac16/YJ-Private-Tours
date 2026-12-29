@@ -8,7 +8,6 @@ import {
   BUSINESS_NAME,
   BUSINESS_PHONE,
   SITE,
-  guideRegistration,
 } from '../client/src/seo/siteConfig.ts'
 import { siteLowestFromLabel } from '../client/src/data/catalogFloors.ts'
 
@@ -18,7 +17,7 @@ const DIST = path.join(__dirname, '..', 'client', 'dist')
 const lines = [
   `# ${BUSINESS_NAME}`,
   '',
-  `${BUSINESS_NAME} offers private, Muslim-friendly tours of Cape Town and the Western Cape with a registered local guide (reg. ${guideRegistration.number}).`,
+  `${BUSINESS_NAME} offers private, Muslim-friendly tours of Cape Town and the Western Cape with a local Cape Town guide.`,
   'Halal-friendly options and cultural sensitivity are part of how we host guests.',
   '',
   `Site: ${SITE}`,

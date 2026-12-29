@@ -31,6 +31,9 @@ import {
 import { SITE } from '../seo/siteConfig'
 import { startingFromCents } from '../lib/pricing'
 import CatalogLoadError from '../components/CatalogLoadError'
+import ExperienceGallery from '../components/ExperienceGallery'
+import { photoAlt } from '../lib/photoAlt'
+import { photoIdentity } from '../lib/photoIdentity'
 import { resolveExperienceContent } from '../lib/resolveExperience'
 import {
   EXPERIENCE_DEFAULTS,
@@ -200,7 +203,6 @@ export default function ExperienceDetail() {
   const catalogVehicles = catalog?.vehicles ?? []
   const pricingVehicles =
     catalog?.vehicles?.length ? catalog.vehicles : FLOOR_VEHICLES
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [showStickyBook, setShowStickyBook] = useState(false)
   const bottomCtaRef = useRef<HTMLElement>(null)
@@ -224,15 +226,6 @@ export default function ExperienceDetail() {
       content = mergeExperienceContent(slug) ?? defaults
     }
   }
-
-  useEffect(() => {
-    if (lightboxIndex === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIndex(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [lightboxIndex])
 
   useEffect(() => {
     if (hermanusOutOfSeason) {
@@ -279,6 +272,21 @@ export default function ExperienceDetail() {
   }
 
   const bookPath = `/book?tour=${slug}`
+  // One gallery per page: hero first, then gallery and itinerary photos, each once.
+  const galleryPhotos = (() => {
+    const seen = new Set<string>()
+    const out: { src: string; alt: string }[] = []
+    const add = (src?: string) => {
+      if (!src || seen.has(photoIdentity(src))) return
+      seen.add(photoIdentity(src))
+      out.push({ src, alt: photoAlt(src, `${content.display_name} photo`) })
+    }
+    add(content.hero_image)
+    content.gallery_images.forEach(add)
+    content.timeline.forEach((stop) => add(stop.image))
+    return out
+  })()
+  const gallerySrcs = new Set(galleryPhotos.map((p) => photoIdentity(p.src)))
   const experienceWaUrl = whatsappWithMessage(
     `Hi, I'd like to enquire about the ${content.display_name}.`
   )
@@ -348,34 +356,33 @@ export default function ExperienceDetail() {
       <JsonLd data={jsonLdBlocks} />
       <Navbar />
       <main className="min-h-screen bg-brand-cream">
-        {/* Hero */}
-        <section className="relative aspect-16/10 sm:aspect-21/9 max-h-130 w-full overflow-hidden bg-brand-cream-dark/40">
-          <img
-            src={content.hero_image}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-brand-green/85 via-brand-green/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 px-4 pb-6 sm:pb-10 z-10">
-            <div className="max-w-4xl mx-auto">
-              <span className="inline-block mb-3 text-xs sm:text-sm font-semibold tracking-wide uppercase text-brand-green bg-brand-gold px-3 py-1.5 rounded-full shadow-sm">
-                {isHermanus && inWhaleSeason
-                  ? 'WHALE SEASON'
-                  : 'Private Experience'}
-              </span>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-cream leading-tight mb-2 drop-shadow-sm">
-                {content.display_name}
-              </h1>
-              <p className="text-brand-cream/95 text-sm sm:text-base max-w-2xl leading-snug mb-4">
-                {content.hero_tagline}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <p className="inline-flex items-center gap-1.5 text-brand-cream/95 text-sm">
-                  <HiOutlineClock className="text-lg shrink-0 text-brand-gold" />
+        {/* Gallery + tour summary (Direction A "Hub calm": text beside/below photos, never over them) */}
+        <section className="px-4 pt-5 pb-2 md:pt-10 md:pb-4">
+          <div className="max-w-6xl mx-auto grid gap-5 md:grid-cols-[1.15fr_1fr] md:gap-12 md:items-center">
+            <div className="order-1">
+              <ExperienceGallery photos={galleryPhotos} label={content.display_name} />
+            </div>
+            <div className="order-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
+                <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#7A5E2E]">
+                  {isHermanus && inWhaleSeason
+                    ? 'Whale season'
+                    : 'Private experience'}
+                </span>
+                <p className="inline-flex items-center gap-1.5 text-sm text-[#4C5846]">
+                  <HiOutlineClock className="text-lg shrink-0" aria-hidden />
                   {content.duration_label}
                 </p>
+              </div>
+              <h1 className="text-[2rem] sm:text-4xl md:text-[2.75rem] font-extrabold tracking-tight text-[#222B1E] leading-[1.1] mb-3">
+                {content.display_name}
+              </h1>
+              <p className="text-base sm:text-lg text-[#3E4A38] leading-relaxed mb-5 max-w-xl">
+                {content.hero_tagline}
+              </p>
+              <div className="bg-white rounded-2xl border border-[#DDD7C9] p-4 sm:p-5 shadow-sm">
                 {pricingTour && (
-                  <div className="bg-brand-cream/95 rounded-lg px-3 py-2 shadow-sm">
+                  <div className="mb-4">
                     <PriceWithInfo
                       tour={pricingTour}
                       vehicles={pricingVehicles}
@@ -387,40 +394,39 @@ export default function ExperienceDetail() {
                   <CatalogLoadError
                     message={catalogError}
                     onRetry={retryCatalog}
-                    className="text-left max-w-sm"
+                    className="text-left max-w-sm mb-4"
                   />
                 )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <Link
+                    to={bookPath}
+                    className="inline-flex items-center justify-center gap-2 min-h-12 px-5 bg-brand-green hover:bg-brand-green-dark text-brand-cream font-semibold rounded-xl transition-colors shadow-sm text-sm sm:text-base"
+                  >
+                    <HiOutlineCreditCard className="text-xl shrink-0" aria-hidden />
+                    Book Online
+                  </Link>
+                  <a
+                    href={experienceWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-12 px-5 bg-white hover:bg-brand-cream-light text-brand-green font-semibold rounded-xl transition-colors border border-[#CFC8B7] text-sm sm:text-base"
+                  >
+                    <FaWhatsapp className="text-xl shrink-0 text-[#128C3E]" aria-hidden />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 max-w-lg">
-                <Link
-                  to={bookPath}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-brand-gold hover:bg-brand-gold/90 text-brand-green font-semibold rounded-lg transition-colors shadow-md text-sm sm:text-base"
-                >
-                  <HiOutlineCreditCard className="text-xl shrink-0" />
-                  Book Online
-                </Link>
-                <a
-                  href={experienceWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold rounded-lg transition-colors shadow-md text-sm sm:text-base"
-                >
-                  <FaWhatsapp className="text-xl shrink-0" />
-                  WhatsApp
-                </a>
-              </div>
+              <Link
+                to="/#tours"
+                className="mt-3 inline-flex items-center min-h-11 text-brand-green hover:underline text-sm font-medium"
+              >
+                ← Back to experiences
+              </Link>
             </div>
           </div>
         </section>
 
         <div className="max-w-4xl mx-auto px-4 py-10 md:py-14 space-y-12 md:space-y-16">
-          <Link
-            to="/#tours"
-            className="inline-flex text-brand-green hover:underline text-sm -mt-4"
-          >
-            ← Back to experiences
-          </Link>
-
           {/* SEO summary */}
           <section className="bg-brand-cream-light rounded-2xl border border-brand-cream-dark p-5 sm:p-6 shadow-sm">
             <h2 className="text-lg sm:text-xl font-bold text-brand-green mb-3">
@@ -524,7 +530,7 @@ export default function ExperienceDetail() {
                       <div className="aspect-16/10 bg-brand-cream-dark/30 overflow-hidden relative">
                         <img
                           src={fromCatalog?.image_url || card.image}
-                          alt=""
+                          alt={name}
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -574,11 +580,11 @@ export default function ExperienceDetail() {
                       <p className="text-sm text-brand-green/90 leading-relaxed">
                         {stop.description}
                       </p>
-                      {stop.image && (
+                      {stop.image && !gallerySrcs.has(photoIdentity(stop.image)) && (
                         <div className="mt-3 aspect-video rounded-lg overflow-hidden bg-brand-cream-dark/30">
                           <img
                             src={stop.image}
-                            alt=""
+                            alt={photoAlt(stop.image, stop.title)}
                             className="w-full h-full object-cover"
                             loading="lazy"
                             decoding="async"
@@ -650,30 +656,6 @@ export default function ExperienceDetail() {
                 <HiOutlineMap className="shrink-0" />
                 Route preview — actual stops may flex with your preferences.
               </p>
-            </section>
-          )}
-
-          {/* Gallery */}
-          {content.gallery_images.length > 0 && (
-            <section>
-              <SectionHeading>Photo Gallery</SectionHeading>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-                {content.gallery_images.map((src, i) => (
-                  <button
-                    key={`${src}-${i}`}
-                    type="button"
-                    onClick={() => setLightboxIndex(i)}
-                    className="aspect-square rounded-xl overflow-hidden bg-brand-cream-dark/30 shadow-sm border border-brand-cream-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
-                  >
-                    <img
-                      src={src}
-                      alt=""
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
-                    />
-                  </button>
-                ))}
-              </div>
             </section>
           )}
 
@@ -893,7 +875,7 @@ export default function ExperienceDetail() {
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 max-w-md">
               <Link
                 to={bookPath}
-                className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-brand-gold hover:bg-brand-gold/90 text-brand-green font-semibold rounded-lg transition-colors text-sm sm:text-base"
+                className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-brand-green hover:bg-brand-green-dark text-brand-cream font-semibold rounded-xl transition-colors text-sm sm:text-base"
               >
                 <HiOutlineCreditCard className="text-xl shrink-0" />
                 Book Online
@@ -902,7 +884,7 @@ export default function ExperienceDetail() {
                 href={experienceWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold rounded-lg transition-colors text-sm sm:text-base"
+                className="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3.5 bg-white hover:bg-brand-cream-light text-brand-green border border-[#CFC8B7] font-semibold rounded-xl transition-colors text-sm sm:text-base"
               >
                 <FaWhatsapp className="text-xl shrink-0" />
                 WhatsApp
@@ -930,7 +912,7 @@ export default function ExperienceDetail() {
                       <div className="aspect-16/10 overflow-hidden bg-brand-cream-dark/30">
                         <img
                           src={rel.hero_image}
-                          alt=""
+                          alt={photoAlt(rel.hero_image, rel.display_name)}
                           className="w-full h-full object-cover"
                           loading="lazy"
                         />
@@ -978,7 +960,7 @@ export default function ExperienceDetail() {
           <div className="max-w-4xl mx-auto">
             <Link
               to={bookPath}
-              className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-lg bg-brand-gold text-brand-green font-semibold"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-xl bg-brand-green text-brand-cream font-semibold"
             >
               <HiOutlineCreditCard className="text-xl shrink-0" />
               Book Online
@@ -989,30 +971,6 @@ export default function ExperienceDetail() {
 
       <Footer />
 
-      {/* Lightbox */}
-      {lightboxIndex !== null && content.gallery_images[lightboxIndex] && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Photo gallery"
-          onClick={() => setLightboxIndex(null)}
-        >
-          <button
-            type="button"
-            className="absolute top-4 right-4 text-white/90 hover:text-white text-sm font-medium px-3 py-2 rounded-lg bg-white/10"
-            onClick={() => setLightboxIndex(null)}
-          >
-            Close
-          </button>
-          <img
-            src={content.gallery_images[lightboxIndex]}
-            alt=""
-            className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
     </>
   )
 }

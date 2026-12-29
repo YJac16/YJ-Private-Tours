@@ -32,8 +32,7 @@ import {
   BUSINESS_NAME,
   BUSINESS_PHONE,
   SITE,
-  guideRegistration,
-} from '../siteConfig'
+  } from '../siteConfig'
 import { EXPERIENCE_SLUGS } from '../routes'
 import PrerenderSiteNav from './PrerenderSiteNav'
 
@@ -174,11 +173,10 @@ function HomePrerender() {
     <article data-prerender="body">
       <PrerenderSiteNav />
       <header>
-        <p className="uppercase">{guideRegistration.label}</p>
         <h1>Private &amp; Muslim-Friendly Tours of Cape Town</h1>
         <p>Private Journeys, Thoughtfully Guided.</p>
         <p>
-          Relaxed, cultural and scenic experiences with a registered local guide.
+          Relaxed, cultural and scenic experiences for you and your group.
         </p>
         <p>{fromPrice}</p>
       </header>

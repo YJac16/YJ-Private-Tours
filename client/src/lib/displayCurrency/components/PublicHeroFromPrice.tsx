@@ -10,16 +10,14 @@ type Props = {
 export default function PublicHeroFromPrice({ className = '' }: Props) {
   const cents = siteLowestFromCents()
   return (
-    <div className={`space-y-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
       <PublicPrice
         zarCents={cents}
         variant="from-one-guest"
-        primaryClassName="font-semibold"
-        approxClassName="text-xs text-white/85 tabular-nums mt-0.5"
+        primaryClassName="font-bold text-[#222B1E]"
+        approxClassName="text-xs text-[#4C5846] tabular-nums mt-0.5"
       />
-      <div className="flex justify-center">
-        <DisplayCurrencySwitcher className="text-white/95 [&_select]:text-white/95 [&_select]:border-white/30 [&_select]:bg-black/40" />
-      </div>
+      <DisplayCurrencySwitcher className="text-brand-green" />
     </div>
   )
 }

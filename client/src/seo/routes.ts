@@ -9,8 +9,6 @@ import {
   BUSINESS_PHONE,
   DEFAULT_OG,
   SITE,
-  guideRegistration,
-  guideRegistrationCredentialJsonLd,
 } from './siteConfig'
 
 export type RouteMeta = {
@@ -26,7 +24,7 @@ export const HOME_META: RouteMeta = {
   path: '/',
   title: 'KhayrCape Experiences — Private Muslim-Friendly Cape Town Tours',
   description:
-    'Private Cape Town tours with a registered local guide — City & Culture, Cape Peninsula, Halal-friendly Winelands, and Ocean Sunset experiences. Book online or WhatsApp.',
+    'Private Cape Town tours — City & Culture, Cape Peninsula, Halal-friendly Winelands, and Ocean Sunset experiences. Book online or WhatsApp.',
   ogType: 'website',
 }
 
@@ -153,8 +151,7 @@ export function buildLocalBusinessJsonLd(): Record<string, unknown> {
     image: DEFAULT_OG,
     telephone: BUSINESS_PHONE,
     email: BUSINESS_EMAIL,
-    description: `${HOME_META.description} ${guideRegistration.label}.`,
-    hasCredential: guideRegistrationCredentialJsonLd(),
+    description: HOME_META.description,
     areaServed: {
       '@type': 'City',
       name: 'Cape Town',

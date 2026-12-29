@@ -41,7 +41,7 @@ export default function PriceWithInfo({
         </p>
         <button
           type="button"
-          className="mt-0.5 text-brand-gold hover:text-brand-green transition-colors shrink-0"
+          className="-my-2.5 -ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#7A5E2E] hover:text-brand-green transition-colors shrink-0"
           aria-expanded={open}
           aria-controls={tipId}
           aria-label="How pricing works"
@@ -51,7 +51,7 @@ export default function PriceWithInfo({
         </button>
       </div>
       {showVehicleNote && (
-        <p className="text-xs text-brand-green/75 mt-0.5">
+        <p className="text-xs text-brand-green/90 mt-0.5">
           {formatStartingFromNote(tour)}
         </p>
       )}

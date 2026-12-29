@@ -19,7 +19,7 @@ export default function CatalogLoadError({
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-brand-cream hover:bg-brand-green-dark"
+        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-green px-4 py-2 text-sm font-semibold text-brand-cream hover:bg-brand-green-dark"
       >
         Try again
       </button>
