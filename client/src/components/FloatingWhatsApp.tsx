@@ -37,6 +37,13 @@ export default function FloatingWhatsApp() {
     return null
   }
 
+  // Phone tour pages have their own WhatsApp button; the bubble covered it.
+  const onTourPage =
+    pathname.startsWith('/experience/') || pathname.startsWith('/tour/')
+  if (onTourPage && belowMd) {
+    return null
+  }
+
   return (
     <a
       href={BOOK_WHATSAPP_URL}

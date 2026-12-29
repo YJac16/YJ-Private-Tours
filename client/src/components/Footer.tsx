@@ -58,6 +58,23 @@ export default function Footer() {
             Cookies
           </Link>
         </div>
+        <nav
+          aria-label="Portal logins"
+          className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 text-sm"
+        >
+          <Link
+            to="/driver"
+            className="inline-flex items-center min-h-11 px-2 text-sm text-brand-cream underline underline-offset-2 hover:text-white"
+          >
+            Driver login
+          </Link>
+          <Link
+            to="/admin/pricing"
+            className="inline-flex items-center min-h-11 px-2 text-sm text-brand-cream underline underline-offset-2 hover:text-white"
+          >
+            Admin login
+          </Link>
+        </nav>
         <p className="text-sm text-brand-cream/85 pt-4">
           © {new Date().getFullYear()} KhayrCape Experiences. All rights reserved.
         </p>

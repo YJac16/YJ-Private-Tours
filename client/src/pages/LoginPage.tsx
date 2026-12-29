@@ -17,6 +17,15 @@ export default function LoginPage() {
     (location.state as { from?: string } | null)?.from ||
     '/'
 
+  const path = location.pathname.replace(/\/+$/, '') || '/'
+  const isDriverLogin = path === '/driver' || path.startsWith('/driver/')
+  const isAdminLogin = path === '/admin' || path.startsWith('/admin/')
+  const heading = isDriverLogin
+    ? 'Driver sign in'
+    : isAdminLogin
+    ? 'Admin sign in'
+    : 'Sign in'
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -49,7 +58,7 @@ export default function LoginPage() {
           className="max-w-md mx-auto bg-brand-cream border border-brand-cream-dark rounded-2xl p-6 sm:p-8 shadow-sm space-y-4"
         >
           <h1 className="text-2xl font-bold text-brand-green text-center">
-            Sign in
+            {heading}
           </h1>
           {error && (
             <p className="text-sm text-red-800 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -91,7 +100,7 @@ export default function LoginPage() {
               Forgot password?
             </Link>
           </p>
-          {!supabaseConfigured && (
+          {!supabaseConfigured && import.meta.env.DEV && (
             <div className="space-y-2 border-t border-brand-cream-dark pt-4">
               <p className="text-xs text-brand-green/70 text-center">
                 Supabase env not set — use demo sign-in for local testing.
@@ -113,12 +122,14 @@ export default function LoginPage() {
               </div>
             </div>
           )}
+          {!isDriverLogin && !isAdminLogin && (
           <p className="text-sm text-center text-brand-green/80">
             New here?{' '}
             <Link to="/signup" className="underline font-medium">
               Create an account
             </Link>
           </p>
+          )}
         </form>
       </main>
       <Footer />
